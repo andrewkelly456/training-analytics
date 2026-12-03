@@ -8,7 +8,7 @@ client = TestClient(app)
 
 @pytest.fixture(autouse=True)
 def clear_storage():
-    main.workouts.clear()
+    main.repo.clear()
 
 def test_health():
     response = client.get("/health")
