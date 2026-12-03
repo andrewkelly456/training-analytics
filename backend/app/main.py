@@ -1,6 +1,8 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile
+from pydantic import BaseModel
 
 from app.models import Workout, WorkoutCreate
+from app.parser import RowError, parse_workouts_csv
 
 app = FastAPI(title="Training Analytics API")
 
@@ -28,3 +30,27 @@ def get_workout(workout_id: str):
     if workout is None:
         raise HTTPException(status_code=404, detail="Workout not found")
     return workout
+
+class UploadSummary(BaseModel):
+    imported: int
+    failed: int
+    errors: list[RowError]
+
+@app.post("/workouts/upload", response_model=UploadSummary)
+async def upload_workouts(file: UploadFile):
+    raw = await file.read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=400, detail="File must be UTF-8 encoded CSV")
+
+    result = parse_workouts_csv(text)
+    for item in result.workouts:
+        workout = Workout(**item.model_dump())
+        workouts[workout.id] = workout
+
+    return UploadSummary(
+        imported=len(result.workouts),
+        failed=len(result.errors),
+        errors=result.errors,
+    )
