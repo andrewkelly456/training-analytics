@@ -1,0 +1,69 @@
+import pytest
+from fastapi.testclient import TestClient
+
+from app import main
+from app.main import app
+
+client = TestClient(app)
+
+@pytest.fixture(autouse=True)
+def clear_storage():
+    main.workouts.clear()
+
+def test_health():
+    response = client.get("/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+def test_create_and_get_workout():
+    payload = {
+        "workout_date": "2026-12-01",
+        "activity_type": "run",
+        "duration_min": 45,
+        "distance": 6.2,
+        "distance_unit": "mi",
+    }
+
+    created = client.post("/workouts", json=payload)
+    assert created.status_code == 201
+    workout_id = created.json()["id"]
+
+    fetched = client.get(f"/workouts/{workout_id}")
+    assert fetched.status_code == 200
+    assert fetched.json()["activity_type"] == "run"
+
+def test_get_missing_workout_returns_404():
+    response = client.get("/workouts/nope")
+
+    assert response.status_code == 404
+
+def test_negative_duration_returns_422():
+    payload = {
+        "workout_date": "2026-12-01",
+        "activity_type": "run",
+        "duration_min": -5,
+    }
+
+    response = client.post("/workouts", json=payload)
+
+    assert response.status_code == 422
+
+def test_upload_csv_imports_good_rows_and_reports_bad_ones():
+    csv_bytes = (
+        "date,activity_type,duration_min,distance,distance_unit,avg_hr\n"
+        "2026-11-24,run,45,5.1,mi,152\n"
+        "2026-11-30,run,-10,2.0,mi,150\n"
+    ).encode()
+
+    response = client.post(
+        "/workouts/upload",
+        files={"file": ("workouts.csv", csv_bytes, "text/csv")},
+    )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["imported"] == 1
+    assert body["failed"] == 1
+    assert body["errors"][0]["row"] == 3
+    assert len(client.get("/workouts").json()) == 1
