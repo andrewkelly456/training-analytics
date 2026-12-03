@@ -1,0 +1,8 @@
+date,activity_type,duration_min,distance,distance_unit,avg_hr
+2026-11-24,run,45,5.1,mi,152
+2026-11-25,bike,90,20.2,mi,138
+2026-11-26,swim,40,1800,yd,
+2026-11-27,run,30,3.1,mi,148
+2026-11-29,bike,120,28.0,mi,141
+2026-11-30,run,-10,2.0,mi,150
+2026-12-01,run,60,6.8,mi,155
