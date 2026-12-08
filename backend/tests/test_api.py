@@ -105,3 +105,32 @@ def test_weekly_stats_is_empty_with_no_workouts():
 
     assert response.status_code == 200
     assert response.json() == []
+
+
+class FakeUploadStore:
+    def __init__(self):
+        self.saved = []
+
+    def save(self, content):
+        self.saved.append(content)
+        return "uploads/fake.csv"
+
+
+def test_upload_saves_the_raw_file_to_the_upload_store(monkeypatch):
+    fake_store = FakeUploadStore()
+    monkeypatch.setattr(main, "upload_store", fake_store)
+    csv_bytes = (
+        "date,activity_type,duration_min,distance,distance_unit,avg_hr\n"
+        "2026-11-24,run,45,5.1,mi,152\n"
+        "2026-11-30,run,-10,2.0,mi,150\n"
+    ).encode()
+
+    response = client.post(
+        "/workouts/upload",
+        files={"file": ("workouts.csv", csv_bytes, "text/csv")},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["source_key"] == "uploads/fake.csv"
+    # The raw file is kept even though one row was bad.
+    assert fake_store.saved == [csv_bytes]
