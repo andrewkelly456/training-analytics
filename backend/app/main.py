@@ -7,6 +7,7 @@ from app.dynamo_repository import DynamoDbWorkoutRepository
 from app.models import Workout, WorkoutCreate
 from app.parser import RowError, parse_workouts_csv
 from app.repository import InMemoryWorkoutRepository
+from app.stats import WeeklySummary, weekly_summary
 
 app = FastAPI(title="Training Analytics API")
 
@@ -41,6 +42,10 @@ def get_workout(workout_id: str):
     if workout is None:
         raise HTTPException(status_code=404, detail="Workout not found")
     return workout
+
+@app.get("/stats/weekly", response_model=list[WeeklySummary])
+def get_weekly_stats():
+    return weekly_summary(repo.list())
 
 class UploadSummary(BaseModel):
     imported: int

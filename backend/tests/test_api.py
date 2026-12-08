@@ -67,3 +67,41 @@ def test_upload_csv_imports_good_rows_and_reports_bad_ones():
     assert body["failed"] == 1
     assert body["errors"][0]["row"] == 3
     assert len(client.get("/workouts").json()) == 1
+
+def test_weekly_stats_summarizes_workouts():
+    client.post(
+        "/workouts",
+        json={
+            "workout_date": "2026-11-30",
+            "activity_type": "run",
+            "duration_min": 45,
+            "distance": 5,
+            "distance_unit": "mi",
+        },
+    )
+    client.post(
+        "/workouts",
+        json={
+            "workout_date": "2026-12-01",
+            "activity_type": "bike",
+            "duration_min": 90,
+            "distance": 20,
+            "distance_unit": "mi",
+        },
+    )
+
+    response = client.get("/stats/weekly")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert len(body) == 1
+    assert body[0]["week_start"] == "2026-11-30"
+    assert body[0]["total_minutes"] == 135
+    assert body[0]["total_miles"] == 25
+    assert body[0]["minutes_by_activity"] == {"run": 45, "bike": 90}
+
+def test_weekly_stats_is_empty_with_no_workouts():
+    response = client.get("/stats/weekly")
+
+    assert response.status_code == 200
+    assert response.json() == []
