@@ -134,3 +134,28 @@ def test_upload_saves_the_raw_file_to_the_upload_store(monkeypatch):
     assert response.json()["source_key"] == "uploads/fake.csv"
     # The raw file is kept even though one row was bad.
     assert fake_store.saved == [csv_bytes]
+
+
+def test_cors_allows_the_local_frontend_origin():
+    response = client.options(
+        "/workouts",
+        headers={
+            "Origin": "http://localhost:5173",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+
+def test_cors_does_not_allow_unknown_origins():
+    response = client.options(
+        "/workouts",
+        headers={
+            "Origin": "http://evil.example.com",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+
+    assert "access-control-allow-origin" not in response.headers
