@@ -1,6 +1,7 @@
 import os
 
 from fastapi import FastAPI, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from mangum import Mangum
 from pydantic import BaseModel
 
@@ -12,6 +13,22 @@ from app.stats import WeeklySummary, weekly_summary
 from app.upload_store import NullUploadStore, S3UploadStore
 
 app = FastAPI(title="Training Analytics API")
+
+
+def get_allowed_origins() -> list[str]:
+    # Comma-separated list. Defaults to the local React dev server.
+    raw = os.environ.get("ALLOWED_ORIGINS", "http://localhost:5173")
+    return [origin.strip() for origin in raw.split(",") if origin.strip()]
+
+
+# Browsers block calls to a different origin unless the API allows it.
+# We list exact origins instead of "*" so only our frontend is allowed.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=get_allowed_origins(),
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
+)
 
 
 def create_repository():
