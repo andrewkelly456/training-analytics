@@ -1,6 +1,7 @@
 import os
 
 from fastapi import FastAPI, HTTPException, UploadFile
+from mangum import Mangum
 from pydantic import BaseModel
 
 from app.dynamo_repository import DynamoDbWorkoutRepository
@@ -86,3 +87,8 @@ async def upload_workouts(file: UploadFile):
         errors=result.errors,
         source_key=source_key,
     )
+
+
+# AWS Lambda calls this. Mangum translates API Gateway events into requests
+# that FastAPI understands, and translates the responses back.
+handler = Mangum(app)
