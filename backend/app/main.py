@@ -1,14 +1,25 @@
+import os
+
 from fastapi import FastAPI, HTTPException, UploadFile
 from pydantic import BaseModel
-from app.repository import InMemoryWorkoutRepository
 
+from app.dynamo_repository import DynamoDbWorkoutRepository
 from app.models import Workout, WorkoutCreate
 from app.parser import RowError, parse_workouts_csv
+from app.repository import InMemoryWorkoutRepository
 
 app = FastAPI(title="Training Analytics API")
 
-# Swapped for a DynamoDB-backed repository later.
-repo = InMemoryWorkoutRepository()
+
+def create_repository():
+    table_name = os.environ.get("TABLE_NAME")
+    if table_name:
+        return DynamoDbWorkoutRepository(table_name)
+    return InMemoryWorkoutRepository()
+
+
+repo = create_repository()
+
 
 @app.get("/health")
 def health():
