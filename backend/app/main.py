@@ -8,6 +8,7 @@ from app.models import Workout, WorkoutCreate
 from app.parser import RowError, parse_workouts_csv
 from app.repository import InMemoryWorkoutRepository
 from app.stats import WeeklySummary, weekly_summary
+from app.upload_store import NullUploadStore, S3UploadStore
 
 app = FastAPI(title="Training Analytics API")
 
@@ -20,6 +21,16 @@ def create_repository():
 
 
 repo = create_repository()
+
+
+def create_upload_store():
+    bucket_name = os.environ.get("BUCKET_NAME")
+    if bucket_name:
+        return S3UploadStore(bucket_name)
+    return NullUploadStore()
+
+
+upload_store = create_upload_store()
 
 
 @app.get("/health")
@@ -51,6 +62,7 @@ class UploadSummary(BaseModel):
     imported: int
     failed: int
     errors: list[RowError]
+    source_key: str | None = None
 
 @app.post("/workouts/upload", response_model=UploadSummary)
 async def upload_workouts(file: UploadFile):
@@ -59,6 +71,9 @@ async def upload_workouts(file: UploadFile):
         text = raw.decode("utf-8-sig")
     except UnicodeDecodeError:
         raise HTTPException(status_code=400, detail="File must be UTF-8 encoded CSV")
+
+    # Keep the original file, even if some rows turn out to be bad.
+    source_key = upload_store.save(raw)
 
     result = parse_workouts_csv(text)
     for item in result.workouts:
@@ -69,4 +84,5 @@ async def upload_workouts(file: UploadFile):
         imported=len(result.workouts),
         failed=len(result.errors),
         errors=result.errors,
+        source_key=source_key,
     )
