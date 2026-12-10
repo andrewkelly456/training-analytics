@@ -13,7 +13,6 @@ import { WorkoutList } from './WorkoutList'
 function App() {
   const [workouts, setWorkouts] = useState<Workout[]>([])
   const [weeks, setWeeks] = useState<WeeklySummary[]>([])
-  const [error, setError] = useState<string | null>(null)
 
   const loadData = useCallback(() => {
     Promise.all([listWorkouts(), getWeeklyStats()])
@@ -21,7 +20,7 @@ function App() {
         setWorkouts(workoutList)
         setWeeks(weeklyStats)
       })
-      .catch((err: Error) => setError(err.message))
+      .catch((err: Error) => console.error(err))
   }, [])
 
   useEffect(() => {
@@ -30,9 +29,8 @@ function App() {
 
   return (
     <main>
-      <h1>Training Analytics</h1>
+      <h1>Andrew Kelly Ironman Training Analytics</h1>
       <UploadForm onUploaded={loadData} />
-      {error && <p role="alert">{error}</p>}
       <WeeklyChart weeks={weeks} />
       <WeeklySummaryTable weeks={weeks} />
       <WorkoutList workouts={workouts} />
