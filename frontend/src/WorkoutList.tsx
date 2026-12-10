@@ -13,7 +13,7 @@ function formatDistance(workout: Workout): string {
 
 export function WorkoutList({ workouts }: Props) {
   if (workouts.length === 0) {
-    return <p>No workouts yet. Upload a CSV to get started.</p>
+    return null
   }
 
   return (

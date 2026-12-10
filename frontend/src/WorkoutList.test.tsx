@@ -24,10 +24,10 @@ const swim: Workout = {
 }
 
 describe('WorkoutList', () => {
-  it('shows a message when there are no workouts', () => {
-    render(<WorkoutList workouts={[]} />)
+  it('renders nothing when there are no workouts', () => {
+    const { container } = render(<WorkoutList workouts={[]} />)
 
-    expect(screen.getByText(/no workouts yet/i)).toBeInTheDocument()
+    expect(container).toBeEmptyDOMElement()
   })
 
   it('shows each workout with its distance and unit', () => {
