@@ -2,6 +2,11 @@ AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: Training analytics platform
 
+Parameters:
+  AlertEmail:
+    Type: String
+    Description: Email address that receives alarm notifications
+
 Resources:
   WorkoutsTable:
     Type: AWS::DynamoDB::Table
@@ -31,6 +36,36 @@ Resources:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
 
+  ApiLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      RetentionInDays: 14
+
+  AlertTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      Subscription:
+        - Protocol: email
+          Endpoint: !Ref AlertEmail
+
+  ApiErrorAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmDescription: The API returned one or more 5xx errors
+      Namespace: AWS/ApiGateway
+      MetricName: 5xx
+      Dimensions:
+        - Name: ApiId
+          Value: !Ref ServerlessHttpApi
+      Statistic: Sum
+      Period: 60
+      EvaluationPeriods: 1
+      Threshold: 1
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+      AlarmActions:
+        - !Ref AlertTopic
+
   ApiFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -41,6 +76,8 @@ Resources:
         - x86_64
       MemorySize: 512
       Timeout: 30
+      LoggingConfig:
+        LogGroup: !Ref ApiLogGroup
       Environment:
         Variables:
           TABLE_NAME: !Ref WorkoutsTable
