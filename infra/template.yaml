@@ -31,8 +31,42 @@ Resources:
           - ServerSideEncryptionByDefault:
               SSEAlgorithm: AES256
 
+  ApiFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ../backend/
+      Handler: app.main.handler
+      Runtime: python3.13
+      Architectures:
+        - x86_64
+      MemorySize: 512
+      Timeout: 30
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WorkoutsTable
+          BUCKET_NAME: !Ref UploadsBucket
+          ALLOWED_ORIGINS: "http://localhost:5173"
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref WorkoutsTable
+        - S3WritePolicy:
+            BucketName: !Ref UploadsBucket
+      Events:
+        Root:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: ANY
+        Proxy:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY
+
 Outputs:
   TableName:
     Value: !Ref WorkoutsTable
   BucketName:
     Value: !Ref UploadsBucket
+  ApiUrl:
+    Value: !Sub "https://${ServerlessHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
