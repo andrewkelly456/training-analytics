@@ -34,7 +34,7 @@
   :root {
     --text: #9ca3af;
     --text-h: #f3f4f6;
-    --bg: #475081;
+    --bg: #ffffff;
     --border: #2e303a;
     --code-bg: #1f2028;
     --accent: #c084fc;
@@ -60,10 +60,85 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1; /* above the side-margin background */
+  background: var(--bg); /* solid white center column */
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15); /* soft lift above the background */
 }
 
 body {
   margin: 0;
+}
+
+/* ------------------------------------------------------------------
+   Side-margin background: a quiet "training telemetry" panel.
+   Everything lives in the <div class="hud"> in index.html, outside #root,
+   so it only shows in the free space left and right of the dashboard.
+     - a distance ruler that scrolls at a steady pace (discipline)
+------------------------------------------------------------------ */
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hud-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* exactly the free space on one side of the 1126px dashboard column */
+  width: max(0px, calc((100vw - 1126px) / 2));
+  overflow: hidden;
+}
+
+.hud-left {
+  left: 0;
+  --edge: 100%; /* the ruler hugs the edge next to the dashboard */
+}
+
+.hud-right {
+  right: 0;
+  --edge: 0%;
+}
+
+/* Distance ruler: small grey ticks every 12px, a longer red tick every 60px.
+   It scrolls up exactly 60px per loop, so it never visibly jumps. */
+.ruler {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 34px;
+  background:
+    linear-gradient(#cbd5e1 1px, transparent 1px) var(--edge) 0 / 14px 12px repeat-y,
+    linear-gradient(#dc2626 2px, transparent 2px) var(--edge) 0 / 30px 60px repeat-y;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 15%, #000 85%, transparent);
+  animation: ruler-scroll 3s linear infinite;
+}
+
+.hud-left .ruler {
+  right: 0;
+}
+
+.hud-right .ruler {
+  left: 0;
+}
+
+@keyframes ruler-scroll {
+  from {
+    background-position: var(--edge) 0, var(--edge) 0;
+  }
+  to {
+    background-position: var(--edge) -60px, var(--edge) -60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ruler {
+    animation: none;
+  }
 }
 
 h1,
