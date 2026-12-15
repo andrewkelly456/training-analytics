@@ -8,7 +8,7 @@
 .dashboard {
   display: grid;
   grid-template-columns: repeat(12, 1fr); /* left column is twice as wide as the right */
-  grid-template-rows: auto 300px auto;
+  grid-template-rows: auto auto 300px auto;
   gap: 24px; /* space between the boxes */
   padding: 24px; /* space between the boxes and the page edge */
   align-content: start;
@@ -37,23 +37,127 @@
   box-shadow: none;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 20px;
 }
 
+.about-box {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: 4fr 6fr;
+  padding: 0;
+  min-height: 160px;
+}
+
+.about-left {
+  border-right: 4px solid;
+  border-image: linear-gradient(to bottom, #fca5a5, #f87171, #dc2626) 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
+.about-left-a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-left-b {
+  display: grid;
+  grid-template-rows: 1fr 2fr;
+}
+
+.about-athlete-image-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.about-athlete {
+  max-width: 55%;
+  max-height: 300px;
+}
+
+.about-athlete-image-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 5.3fr;
+  grid-template-rows: repeat(3, 1fr);
+  border: 0px solid #f87171;
+  width: 70%;
+  height: 100px;
+  position: relative;
+  top: -10px;
+  left: -10px;
+}
+
+.about-stats-cell {
+  border: 0px solid #fca5a5
+}
+
+.about-stats-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.about-portrait {
+  position: relative;
+  left: 20px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: 
+    url('/src/assets/portrait.png') 45% 30% / cover padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 65%, #991b1b) border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
 .title-logo {
-  height: 80px;
+  height: 140px;
   width: auto;
+  margin-left: 12px;
+  position: relative;
+  top: -10px;
 }
 
 .title-box h1 {
   color: #000000;
   font-family: 'Times New Roman', Times, serif;
+  font-size: 75px;
+}
+
+.title-subrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  top: 15px;
+}
+
+/* Red glossy triangle pointer: light top, dark bottom, dark-gray outline
+   (the same shading idea as the old rods). */
+.title-pointer {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.title-subtext {
+  color: #b91c1c;
 }
 
 .upload-box {
   grid-column: 1 / 6;
-  grid-row: 2;
+  grid-row: 3;
   min-height: 180px;
   align-self: start;
   text-align: left;
@@ -123,13 +227,13 @@
 .bar-box {
   grid-column: 7 / 13;
   margin-left: -80px;
-  grid-row: 2 / 4;
+  grid-row: 3 / 5;
   min-height: 0;
 }
 
 .stats-box {
   grid-column: 1 / 6;
-  grid-row: 3;
+  grid-row: 4;
   min-height: 350px;
   margin-top: -120px;
 }
