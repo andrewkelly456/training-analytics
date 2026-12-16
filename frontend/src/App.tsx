@@ -13,6 +13,7 @@ import athlete from './assets/athlete.svg'
 import running from './assets/running.svg'
 import cycling from './assets/cycling.svg'
 import swimming from './assets/swimming.svg'
+import question from './assets/question-mark.svg'
 import './App.css'
 
 function App() {
@@ -85,20 +86,28 @@ function App() {
                 <div className="about-stats-cell">
                   <img className="about-stats-icon" src={running} alt="Running" />
                 </div>
-                <div className="about-stats-cell">Andrew Kelly</div>
+                <div className="about-stats-cell"><span className="stat-name">Andrew Kelly</span></div>
                 <div className="about-stats-cell">
                   <img className="about-stats-icon" src={cycling} alt="Cycling" />
                 </div>
-                <div className="about-stats-cell">6'0 180</div>
+                <div className="about-stats-cell"><span className="stat-weight">6'0 180</span></div>
                 <div className="about-stats-cell">
                   <img className="about-stats-icon" src={swimming} alt="Swimming" />
                 </div>
-                <div className="about-stats-cell">Built by GRIT</div>
+                <div className="about-stats-cell"><span className="stat-swagger">Built by GRIT</span></div>
               </div>
             </div>
           </div>
         </div>
-        <div className="about-right">Right</div>
+        <div className="about-right">
+          <img className="question" src={question} alt="question mark" />
+          <p className="about-text">
+            <span className="drop-cap">T</span>
+            <span className="about-body">he IRONMAN triathalon is a soul-drenching experience that tests the true mental fortification someone is willing
+              to joust upon themselves. The race consists of a 2.4 mile swim, 112 mile bike ride, and a marathon to add the cherry on top. (140.6 miles total). Athletes are given 17 hours to complete the race. I will be doing my first one in Jacksonville, Florida May 16th, 2026.
+            </span>
+          </p>
+        </div>
       </section>
       <section className="box upload-box">
         <div className="upload-row-1">
