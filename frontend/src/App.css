@@ -8,7 +8,7 @@
 .dashboard {
   display: grid;
   grid-template-columns: repeat(12, 1fr); /* left column is twice as wide as the right */
-  grid-template-rows: auto auto 300px auto;
+  grid-template-rows: auto auto auto 300px auto;
   gap: 24px; /* space between the boxes */
   padding: 24px; /* space between the boxes and the page edge */
   align-content: start;
@@ -50,6 +50,22 @@
   min-height: 160px;
 }
 
+.how-it-works-box {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: 100%;
+  padding-top: 5px;
+  padding-bottom: 10px;
+  min-height: 0;
+}
+
+.how-explanation {
+  text-align: left;
+  font-family: 'Times New Roman';
+  color: #000000;
+  font-size: 20px;
+}
+
 .about-left {
   border-right: 4px solid;
   border-image: linear-gradient(to bottom, #fca5a5, #f87171, #dc2626) 1;
@@ -78,7 +94,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  width: 110%;
+  position: relative;
+  top: 25px;
+  right: 20px;
 }
 
 .about-athlete-image-box-2 {
@@ -112,7 +131,7 @@
 }
 
 .about-body {
-  font-size: 20px;
+  font-size: 18px;
   font-family: 'Times New Roman';
   color: #000000;
 }
@@ -125,13 +144,15 @@
   max-width: 50%;
   max-height: 300px;
   position: relative;
-  top: -5px;
+  top: -12px;
 }
 
 .about-athlete-image-content {
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  top: -10px;
 }
 
 .about-stats {
@@ -228,7 +249,7 @@
 
 .upload-box {
   grid-column: 1 / 6;
-  grid-row: 3;
+  grid-row: 4;
   min-height: 180px;
   align-self: start;
   text-align: left;
@@ -298,13 +319,90 @@
 .bar-box {
   grid-column: 7 / 13;
   margin-left: -80px;
-  grid-row: 3 / 5;
+  grid-row: 4 / 6;
   min-height: 0;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  display: grid;
+  padding: 0;
+}
+
+.bar-row-1 {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.hours-chart {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hours-title {
+  padding-top: 10px;
+  font-size: 20px;
+  color: #000000;
+  font-family: 'Times New Roman';
+}
+
+.hours-x-label {
+  font-size: 20px;
+  font-family: 'Times New Roman';
+  color: #000000;
+}
+
+.hours-x-axis {
+  display: grid;
+  grid-template-columns: 0 repeat(4, 1fr);
+  text-align: center;
+  border-top: 2px solid #000000;
+  padding: 2px 10px 10px 10px;
+  margin: 0 60px 0 60px;
+  position: relative;
+}
+
+.hours-zero {
+  justify-self: end;
+  margin-right: 30px;
+  margin-top: -10px;
+  font-size: 18px;
+  font-family: 'Times New Roman';
+  color: #000000;
+}
+
+.hours-plot {
+  flex: 1;
+  display: flex;
+  margin: 10px 40px 0 60px;
+  border-left: 2px solid #000000;
+}
+
+.hours-y-axis {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  width: 18px;
+  margin-left: -10px;
+  margin-top: 30px;
+}
+
+.hours-y-section {
+  border-top: 2px solid #000000;
+  display: grid;
+  grid-template-columns: 0 1fr;
+}
+
+.hours-y-label {
+  justify-self: end;
+  margin-right: 12px;
+  margin-top: -0.7em;
+  font-size: 18px;
+  font-family: 'Times New Roman';
+  color: #000000;
 }
 
 .stats-box {
   grid-column: 1 / 6;
-  grid-row: 4;
+  grid-row: 5;
   min-height: 350px;
   margin-top: -120px;
 }

@@ -103,9 +103,18 @@ function App() {
           <img className="question" src={question} alt="question mark" />
           <p className="about-text">
             <span className="drop-cap">T</span>
-            <span className="about-body">he IRONMAN triathalon is a soul-drenching experience that tests the true mental fortification someone is willing
-              to joust upon themselves. The race consists of a 2.4 mile swim, 112 mile bike ride, and a marathon to add the cherry on top. (140.6 miles total). Athletes are given 17 hours to complete the race. I will be doing my first one in Jacksonville, Florida May 16th, 2026.
+            <span className="about-body">he IRONMAN Triathalon is guaranteed to punish souls. Athletes brave enough to try will be awaited by a 140.6 mile race. 
+              The race starts by hurling you into a 2.4 mile open water swim, followed by an excruciating 112 mile bike ride, with a full 26.2 mile marathon as the cherry on top.
+               For those who choose to enthrall themselves into an Ironman, some things are certain: pain will be the norm, limits will be broken, and dreams will be acheived. I will be completing my first Ironman in Jacksonville, Florida on May 16th, 2027.
+               I developed this analytic dashboard to monitor my training. 
             </span>
+          </p>
+        </div>
+      </section>
+      <section className="box how-it-works-box">
+        <div className="text">
+          <p className="how-explanation">HOW IT WORKS: At the end of every Sunday I have an agent that grabs my data from Strava
+            and opens up this dashboard. The agent then plugs in my workout data as a CSV file and my stats get updated. 
           </p>
         </div>
       </section>
@@ -144,11 +153,64 @@ function App() {
         </button>
       </section>
       <section className="box bar-box">
-        <WeeklyChart weeks={weeks} />
+        <div className="bar-row-1">
+          <div className="hours-chart">
+              <div className="hours-title">Total Training Hours</div>
+              <div className="hours-plot">
+                <div className="hours-y-axis">
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">100</div>
+                  </div>
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">75</div>
+                  </div>
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">50</div>
+                  </div>
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">25</div>
+                  </div>
+                </div>
+              </div>
+              <div className="hours-x-axis">
+                <div className="hours-zero">0</div>
+                <div className="hours-x-label">Total</div>
+                <div className="hours-x-label">Swim</div>
+                <div className="hours-x-label">Bike</div>
+                <div className="hours-x-label">Run</div>
+              </div>
+          </div>
+        </div>
+        <div className="bar-row-2">
+          <div className="hours-chart">
+              <div className="hours-title">Total Training Miles</div>
+              <div className="hours-plot">
+                <div className="hours-y-axis">
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">200</div>
+                  </div>
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">150</div>
+                  </div>
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">100</div>
+                  </div>
+                  <div className="hours-y-section">
+                    <div className="hours-y-label">50</div>
+                  </div>
+                </div>
+              </div>
+              <div className="hours-x-axis">
+                <div className="hours-zero">0</div>
+                <div className="hours-x-label">Total</div>
+                <div className="hours-x-label">Swim</div>
+                <div className="hours-x-label">Bike</div>
+                <div className="hours-x-label">Run</div>
+              </div>
+          </div>
+        </div>
       </section>
       <section className="box stats-box">
-        <WeeklySummaryTable weeks={weeks} />
-        <WorkoutList workouts={workouts} /> 
       </section>
     </main>
   )
