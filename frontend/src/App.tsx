@@ -14,17 +14,78 @@ import running from './assets/running.svg'
 import cycling from './assets/cycling.svg'
 import swimming from './assets/swimming.svg'
 import question from './assets/question-mark.svg'
+import AnimatedBar from './AnimatedBar'
+import { useElementHeight } from './useElementHeight'
+import {
+  formatDuration,
+  summarizeWorkoutsCsv,
+  weekRange,
+  type Domain,
+  type TrainingTotals,
+  type WeekRange,
+} from './trainingTotals'
 import './App.css'
 
+const DOMAINS: Domain[] = ['total', 'swim', 'bike', 'run']
+const HOURS_AXIS_MAX = 100
+const MILES_AXIS_MAX = 200
+const STAT_ROWS: { label: string; domain: Domain }[] = [
+  { label: 'Swim', domain: 'swim' },
+  { label: 'Bike', domain: 'bike' },
+  { label: 'Run', domain: 'run' },
+  { label: 'Total', domain: 'total' },
+]
+
+function formatTime(hours: number | undefined) {
+  if (hours === undefined) return '—'
+  return formatDuration(hours)
+}
+
+function formatTotal(value: number | undefined, unit: string) {
+  if (value === undefined) return '—'
+  const name = value === 1 ? unit.replace(/s$/, '') : unit
+  return `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })} ${name}`
+}
+
 function App() {
+  const [hoursAxisRef, hoursAxisHeight] = useElementHeight<HTMLDivElement>()
+  const [milesAxisRef, milesAxisHeight] = useElementHeight<HTMLDivElement>()
   const [workouts, setWorkouts] = useState<Workout[]>([])
   const [weeks, setWeeks] = useState<WeeklySummary[]>([])
   const [file, setFile] = useState<File | null>(null)
+  const [totals, setTotals] = useState<TrainingTotals | null>(null)
+  const [weeklyTotals, setWeeklyTotals] = useState<TrainingTotals | null>(null)
+  const [week, setWeek] = useState<WeekRange>(() => weekRange(new Date()))
+  const [uploadCount, setUploadCount] = useState(0)
+  const [uploadMessage, setUploadMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const clearFile = () => {
     setFile(null)
     if (fileInputRef.current) fileInputRef.current.value = ''
+  }
+
+  const handleUpload = async () => {
+    if (!file) return
+    try {
+      const currentWeek = weekRange(new Date())
+      const result = summarizeWorkoutsCsv(await file.text(), currentWeek)
+      if (result.imported === 0) {
+        setUploadMessage('No valid workouts found in that file.')
+        return
+      }
+      setTotals(result.totals)
+      setWeeklyTotals(result.weekly)
+      setWeek(currentWeek)
+      setUploadCount((count) => count + 1)
+      setUploadMessage(
+        result.failed > 0
+          ? `${result.failed} row${result.failed === 1 ? '' : 's'} skipped`
+          : null,
+      )
+    } catch {
+      setUploadMessage('Could not read that file.')
+    }
   }
 
   const loadData = useCallback(() => {
@@ -121,6 +182,9 @@ function App() {
       <section className="box upload-box">
         <div className="upload-row-1">
          <span className="upload-label">Upload your workout CSV</span>
+         {uploadMessage && (
+           <span className="upload-message" role="alert">{uploadMessage}</span>
+         )}
           </div>
       
         <div className={file ? 'file-upload active' : 'file-upload'}>
@@ -148,7 +212,7 @@ function App() {
           </div>
         </div>
 
-        <button type="button" className="upload-row-3" disabled={!file}>
+        <button type="button" className="upload-row-3" disabled={!file} onClick={handleUpload}>
           Upload
         </button>
       </section>
@@ -157,7 +221,7 @@ function App() {
           <div className="hours-chart">
               <div className="hours-title">Total Training Hours</div>
               <div className="hours-plot">
-                <div className="hours-y-axis">
+                <div className="hours-y-axis" ref={hoursAxisRef}>
                   <div className="hours-y-section">
                     <div className="hours-y-label">100</div>
                   </div>
@@ -170,6 +234,20 @@ function App() {
                   <div className="hours-y-section">
                     <div className="hours-y-label">25</div>
                   </div>
+                </div>
+                <div className="hours-columns">
+                  {DOMAINS.map((domain) => (
+                    <div className="hours-column" key={domain}>
+                      {totals && hoursAxisHeight > 0 && (
+                        <AnimatedBar
+                          key={uploadCount}
+                          value={totals.hours[domain]}
+                          maxValue={HOURS_AXIS_MAX}
+                          chartHeight={hoursAxisHeight}
+                        />
+                      )}
+                    </div>
+                  ))}
                 </div>
               </div>
               <div className="hours-x-axis">
@@ -185,7 +263,7 @@ function App() {
           <div className="hours-chart">
               <div className="hours-title">Total Training Miles</div>
               <div className="hours-plot">
-                <div className="hours-y-axis">
+                <div className="hours-y-axis" ref={milesAxisRef}>
                   <div className="hours-y-section">
                     <div className="hours-y-label">200</div>
                   </div>
@@ -199,6 +277,21 @@ function App() {
                     <div className="hours-y-label">50</div>
                   </div>
                 </div>
+                <div className="hours-columns">
+                  {DOMAINS.map((domain) => (
+                    <div className="hours-column" key={domain}>
+                      {totals && milesAxisHeight > 0 && (
+                        <AnimatedBar
+                          key={uploadCount}
+                          value={totals.miles[domain]}
+                          maxValue={MILES_AXIS_MAX}
+                          unit="miles"
+                          chartHeight={milesAxisHeight}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
               <div className="hours-x-axis">
                 <div className="hours-zero">0</div>
@@ -211,6 +304,37 @@ function App() {
         </div>
       </section>
       <section className="box stats-box">
+        <div className="stats-row-1">
+          <div className="stats-row-1-a">Current Stats</div>
+          <div className="stats-row-1-b">
+            {STAT_ROWS.map(({ label, domain }) => (
+              <div className="stats-current-row" key={domain}>
+                <div className="stats-current-label">{label}</div>
+                <div className="stats-current-value">
+                  <div className="stats-current-half">{formatTotal(totals?.miles[domain], 'miles')}</div>
+                  <div className="stats-current-half">{formatTime(totals?.hours[domain])}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="stats-row-2">
+          <div className="stats-row-2-a">Weekly Stats</div>
+          <div className="stats-row-2-b">
+            <div className="stats-weekly-top">{week.label}</div>
+            <div className="stats-weekly-bottom">
+              {STAT_ROWS.map(({ label, domain }) => (
+                <div className="stats-weekly-row" key={domain}>
+                  <div className="stats-weekly-label">{label}</div>
+                  <div className="stats-weekly-value">
+                    <div className="stats-weekly-half">{formatTotal(weeklyTotals?.miles[domain], 'miles')}</div>
+                    <div className="stats-weekly-half">{formatTime(weeklyTotals?.hours[domain])}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </section>
     </main>
   )
