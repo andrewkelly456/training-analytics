@@ -1,13 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import {
-  getWeeklyStats,
-  listWorkouts,
-  type WeeklySummary,
-  type Workout,
-} from './api'
-import { WeeklyChart } from './WeeklyChart'
-import { WeeklySummaryTable } from './WeeklySummaryTable'
-import { WorkoutList } from './WorkoutList'
+import { useRef, useState } from 'react'
 import logo from './assets/logo.png'
 import athlete from './assets/athlete.svg'
 import running from './assets/running.svg'
@@ -50,8 +41,6 @@ function formatTotal(value: number | undefined, unit: string) {
 function App() {
   const [hoursAxisRef, hoursAxisHeight] = useElementHeight<HTMLDivElement>()
   const [milesAxisRef, milesAxisHeight] = useElementHeight<HTMLDivElement>()
-  const [workouts, setWorkouts] = useState<Workout[]>([])
-  const [weeks, setWeeks] = useState<WeeklySummary[]>([])
   const [file, setFile] = useState<File | null>(null)
   const [totals, setTotals] = useState<TrainingTotals | null>(null)
   const [weeklyTotals, setWeeklyTotals] = useState<TrainingTotals | null>(null)
@@ -87,19 +76,6 @@ function App() {
       setUploadMessage('Could not read that file.')
     }
   }
-
-  const loadData = useCallback(() => {
-    Promise.all([listWorkouts(), getWeeklyStats()])
-      .then(([workoutList, weeklyStats]) => {
-        setWorkouts(workoutList)
-        setWeeks(weeklyStats)
-      })
-      .catch((err: Error) => console.error(err))
-  }, [])
-
-  useEffect(() => {
-    loadData()
-  }, [loadData])
 
   return (
     <main className="dashboard">
