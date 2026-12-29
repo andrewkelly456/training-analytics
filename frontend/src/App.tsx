@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { getSavedCsv } from './api'
 import logo from './assets/logo.png'
 import athlete from './assets/athlete.svg'
 import running from './assets/running.svg'
@@ -53,6 +54,21 @@ function App() {
     setFile(null)
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
+
+  useEffect(() => {
+    getSavedCsv()
+      .then((text) => {
+        if (!text) return
+        const currentWeek = weekRange(new Date())
+        const result = summarizeWorkoutsCsv(text, currentWeek)
+        if (result.imported === 0) return
+        setTotals(result.totals)
+        setWeeklyTotals(result.weekly)
+        setWeek(currentWeek)
+        setUploadCount((count) => count + 1)
+      })
+      .catch(() => setUploadMessage('Could not load the saved data.'))
+  }, [])
 
   const handleUpload = async () => {
     if (!file) return

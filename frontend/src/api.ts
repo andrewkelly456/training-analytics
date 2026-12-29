@@ -46,6 +46,15 @@ export function getWeeklyStats(): Promise<WeeklySummary[]> {
   return request<WeeklySummary[]>('/stats/weekly')
 }
 
+export async function getSavedCsv(): Promise<string | null> {
+  const response = await fetch(`${API_URL}/csv`)
+  if (response.status === 404) return null
+  if (!response.ok) {
+    throw new Error(`Request failed with status ${response.status}`)
+  }
+  return response.text()
+}
+
 export function uploadWorkouts(file: File): Promise<UploadSummary> {
   const body = new FormData()
   body.append('file', file)
