@@ -69,7 +69,7 @@ Lambda sends its logs to CloudWatch Logs, which keeps them for 14 days. An alarm
 
 **Incident test.** I broke production on purpose by pointing the function's `BUCKET_NAME` setting at a bucket that doesn't exist. `GET /csv` returned 500 errors while `/health` still said `ok`. About a minute after the first error, the alarm went off and SNS emailed me, and the log showed `NoSuchBucket: The specified bucket does not exist`. I restored the setting, `GET /csv` returned my data again, and the alarm went back to OK a minute later.
 
-## Run locally and deploy to AWS
+## How to run the dashboard yourself
 
 ### Run it locally
 
