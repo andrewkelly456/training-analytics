@@ -21,6 +21,7 @@ import './App.css'
 const DOMAINS: Domain[] = ['total', 'swim', 'bike', 'run']
 const HOURS_AXIS_MAX = 100
 const MILES_AXIS_MAX = 200
+const SAVED_DATA_POLL_MS = 15_000
 const STAT_ROWS: { label: string; domain: Domain }[] = [
   { label: 'Swim', domain: 'swim' },
   { label: 'Bike', domain: 'bike' },
@@ -56,18 +57,41 @@ function App() {
   }
 
   useEffect(() => {
-    getSavedCsv()
-      .then((text) => {
-        if (!text) return
-        const currentWeek = weekRange(new Date())
-        const result = summarizeWorkoutsCsv(text, currentWeek)
-        if (result.imported === 0) return
-        setTotals(result.totals)
-        setWeeklyTotals(result.weekly)
-        setWeek(currentWeek)
-        setUploadCount((count) => count + 1)
-      })
-      .catch(() => setUploadMessage('Could not load the saved data.'))
+    let lastText: string | null = null
+    let lastWeekLabel = ''
+
+    const loadSaved = () => {
+      getSavedCsv()
+        .then((text) => {
+          if (!text) return
+          const currentWeek = weekRange(new Date())
+          const textChanged = text !== lastText
+          if (!textChanged && currentWeek.label === lastWeekLabel) return
+          const result = summarizeWorkoutsCsv(text, currentWeek)
+          if (result.imported === 0) return
+          lastText = text
+          lastWeekLabel = currentWeek.label
+          setTotals(result.totals)
+          setWeeklyTotals(result.weekly)
+          setWeek(currentWeek)
+          if (textChanged) setUploadCount((count) => count + 1)
+        })
+        .catch(() => {
+          if (lastText === null) setUploadMessage('Could not load the saved data.')
+        })
+    }
+
+    const refreshIfVisible = () => {
+      if (document.visibilityState === 'visible') loadSaved()
+    }
+
+    loadSaved()
+    const timer = window.setInterval(refreshIfVisible, SAVED_DATA_POLL_MS)
+    document.addEventListener('visibilitychange', refreshIfVisible)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', refreshIfVisible)
+    }
   }, [])
 
   const handleUpload = async () => {

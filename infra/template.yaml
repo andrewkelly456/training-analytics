@@ -6,6 +6,11 @@ Parameters:
   AlertEmail:
     Type: String
     Description: Email address that receives alarm notifications
+  UploadKey:
+    Type: String
+    NoEcho: true
+    MinLength: 20
+    Description: Secret key required to replace the saved CSV
 
 Resources:
   WorkoutsTable:
@@ -82,11 +87,14 @@ Resources:
         Variables:
           TABLE_NAME: !Ref WorkoutsTable
           BUCKET_NAME: !Ref UploadsBucket
-          ALLOWED_ORIGINS: "http://localhost:5173"
+          ALLOWED_ORIGINS: "http://localhost:5173,https://training-analytics-seven.vercel.app"
+          UPLOAD_KEY: !Ref UploadKey
       Policies:
         - DynamoDBCrudPolicy:
             TableName: !Ref WorkoutsTable
         - S3WritePolicy:
+            BucketName: !Ref UploadsBucket
+        - S3ReadPolicy:
             BucketName: !Ref UploadsBucket
       Events:
         Root:
