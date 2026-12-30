@@ -1,6 +1,5 @@
 import datetime as dt
 from typing import Literal
-from uuid import uuid4
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -18,6 +17,3 @@ class WorkoutCreate(BaseModel):
         if self.distance is not None and self.distance_unit is None:
             raise ValueError("distance_unit is required when distance is provided")
         return self
-
-class Workout(WorkoutCreate):
-    id: str = Field(default_factory=lambda: str(uuid4()))

@@ -100,14 +100,6 @@
   right: 20px;
 }
 
-.about-athlete-image-box-2 {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  justify-self: center;
-  width: 141.065px;
-}
-
 .question {
   width: 35px;
   margin-left: 15px;
@@ -134,10 +126,6 @@
   font-size: 18px;
   font-family: 'Times New Roman';
   color: #000000;
-}
-
-.about-athlete-image-box-2 .about-athlete {
-  max-width: 100%;
 }
 
 .about-athlete {
@@ -285,28 +273,6 @@
   background: #f87171;
 }
 
-.upload-filename {
-  position: relative;
-  top: -4px;
-  color: #ffffff;
-}
-
-.upload-button {
-  background: #ec4899;
-  color: #ffffff;
-  border-radius: 8px;
-  padding: 4px 12px;
-  cursor: pointer;
-  font-size: 16px;
-  position: relative;
-  top: -2px;
-  left: 6px;
-}
-
-.upload-button:hover{
-  background: #db2777;
-}
-
 .upload-message {
   margin-left: 12px;
   font-size: 14px;
@@ -422,12 +388,6 @@
   align-items: flex-end;
   justify-content: center;
   margin-right: 10px;
-}
-
-.hours-bar {
-  height: 70px;
-  width: auto;
-  margin-bottom: -5px;
 }
 
 .stats-box {

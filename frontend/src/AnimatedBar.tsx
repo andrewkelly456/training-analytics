@@ -63,10 +63,10 @@ export default function AnimatedBar({ value = 25, chartHeight = 200, maxValue = 
     const fraction = maxValue > 0 ? clamp(hours / maxValue) : 0
     const plotHeight = Number.isFinite(chartHeight) ? Math.max(0, chartHeight) : 0
     const target = plotHeight * fraction / scale
-    const [elapsed, setElapsed] = useState(0)
+    const [progressState, setProgressState] = useState({ fraction, elapsed: 0 })
+    const elapsed = progressState.fraction === fraction ? progressState.elapsed : 0
 
     useEffect(() => {
-        setElapsed(0)
         if (!fraction) return
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
         let frame = 0
@@ -74,13 +74,13 @@ export default function AnimatedBar({ value = 25, chartHeight = 200, maxValue = 
         function update(now: number) {
             start ??= now
             const time = Math.min(now - start, duration)
-            setElapsed(time)
+            setProgressState({ fraction, elapsed: time })
             if (time < duration) frame = requestAnimationFrame(update)
         }
         function finishIfReduced() {
             if (motion.matches) {
                 cancelAnimationFrame(frame)
-                setElapsed(duration)
+                setProgressState({ fraction, elapsed: duration })
             }
         }
         if (motion.matches) finishIfReduced()

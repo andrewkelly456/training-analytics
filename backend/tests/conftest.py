@@ -1,5 +1,4 @@
 import os
 
-# Tests must always use in-memory storage, never a real table or bucket.
-os.environ.pop("TABLE_NAME", None)
+# Tests must always use in-memory storage, never a real bucket.
 os.environ.pop("BUCKET_NAME", None)
