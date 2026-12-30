@@ -123,3 +123,11 @@ def test_s3_store_replaces_a_single_object(s3_store):
     assert store.load() == "second"
     keys = [o["Key"] for o in s3.list_objects_v2(Bucket=BUCKET)["Contents"]]
     assert keys == [CURRENT_CSV_KEY]
+
+
+def test_local_store_starts_with_the_sample_data():
+    text = main.create_csv_store().load()
+
+    assert text is not None
+    assert text.startswith("date,activity_type")
+    assert main.parse_workouts_csv(text).workouts

@@ -1,5 +1,6 @@
 import hmac
 import os
+from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
@@ -28,11 +29,18 @@ app.add_middleware(
 )
 
 
+SAMPLE_CSV = Path(__file__).resolve().parent.parent / "sample_data" / "workouts.csv"
+
+
 def create_csv_store():
     bucket_name = os.environ.get("BUCKET_NAME")
     if bucket_name:
         return S3CsvStore(bucket_name)
-    return InMemoryCsvStore()
+    # Locally there is no S3, so start with the sample data and the dashboard isn't empty.
+    store = InMemoryCsvStore()
+    if SAMPLE_CSV.exists():
+        store.save(SAMPLE_CSV.read_text(encoding="utf-8"))
+    return store
 
 
 csv_store = create_csv_store()
