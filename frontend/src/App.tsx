@@ -119,7 +119,7 @@ function App() {
           <img className="question" src={question} alt="question mark" />
           <p className="about-text">
             <span className="drop-cap">T</span>
-            <span className="about-body">he Ironman Triathlon is guaranteed to punish souls. Athletes brave enough to try will be awaited by a 140.6 mile race. 
+            <span className="about-body">he Ironman Triathlon is guaranteed to torment souls. Athletes brave enough to try will be awaited by a 140.6 mile race. 
               The race starts by hurling you into a 2.4 mile open water swim, followed by an excruciating 112 mile bike ride, with a full 26.2 mile marathon as the cherry on top.
                For those who choose to enthrall themselves into an Ironman, some things are certain: pain will be the norm, limits will be broken, and dreams will be achieved. I will be completing my first Ironman in Jacksonville, Florida on May 16th, 2027.
                I developed this analytic dashboard to monitor my training. 

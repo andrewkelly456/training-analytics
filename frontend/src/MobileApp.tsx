@@ -159,7 +159,7 @@ function MobileApp() {
         <img className="m-question-mark" src={question} alt="question mark" />
         <p className="m-question-text">
           <span className="m-drop-cap">T</span>
-          he Ironman Triathlon is guaranteed to punish souls. Athletes brave enough to try will
+          he Ironman Triathlon is guaranteed to torment souls. Athletes brave enough to try will
           be awaited by a 140.6 mile race. The race starts by hurling you into a 2.4 mile open
           water swim, followed by an excruciating 112 mile bike ride, with a full 26.2 mile
           marathon as the cherry on top. For those who choose to enthrall themselves into an
