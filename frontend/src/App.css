@@ -627,3 +627,26 @@
   display: inline-block;
   padding: 0 10px;
 }
+
+/* Everything below 1250px wide: the page shrinks to fit. */
+@media (max-width: 1250px) {
+  :root {
+    --page-zoom: 0.86; /* change the shrink amount here, in one place */
+  }
+
+  #root {
+    zoom: var(--page-zoom);
+  }
+
+  /* The side rulers sit outside #root, so they don't shrink with it.
+     Make them fill the space left beside the shrunken column. */
+  .hud-side {
+    width: max(0px, calc((100vw - 1126px * var(--page-zoom)) / 2));
+  }
+}
+
+@media (max-width: 1090px) {
+  :root {
+    --page-zoom: 0.8;
+  }
+}
