@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 971 512" width="971" height="512" role="img" aria-label="Architecture: the Ironman Training Analytics Dashboard runs in the user's browser, is hosted on Vercel and is built with React, TypeScript and Vite">
-  <rect x="-10" y="0" width="971" height="512" rx="12" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -12 971 536" width="971" height="536" role="img" aria-label="Architecture: the Ironman Training Analytics Dashboard runs in the user's browser, is hosted on Vercel and is built with React, TypeScript and Vite">
+  <rect x="-10" y="-12" width="971" height="536" rx="12" fill="#ffffff"/>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1f2937" text-anchor="middle">
     <rect x="10" y="10" width="260" height="56" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
     <text x="140" y="32" font-weight="700">User's Browser</text>
