@@ -53,7 +53,6 @@ date,activity_type,duration_min,distance,distance_unit,avg_hr
 - **One CSV, replaced on every update.** The live data is a single CSV file in S3. Each update replaces the whole file, so nothing can be counted twice and no database is needed. I started with a DynamoDB version and simplified it, because the data is small.
 - **The agent talks to the API, not the dashboard.** The dashboard's Upload button only changes the page in one browser. Sending the file to the API is the one reliable way to change what everyone sees.
 - **A secret key protects updates.** Anyone can view the dashboard, but only a request with the secret key can change the data. The key is never stored in git.
-- **Bad files can't erase good data.** A file with no valid rows is refused, and the saved copy stays as it was.
 - **The dashboard checks for changes every 15 seconds.** This is simpler and cheaper than a live connection, and a new workout appears within seconds.
 - **The browser does the math.** The backend stores and checks the file. The dashboard adds up the hours and miles, converting swim yards to miles (1,760 yd per mile).
 - **Low cost, tight permissions.** Everything is pay-per-use, logs expire after 14 days, the S3 bucket blocks all public access, and the Lambda can only use its own resources.
