@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-import { getSavedCsv } from './api'
+import { useRef, useState } from 'react'
 import logo from './assets/logo.png'
 import athlete from './assets/athlete.svg'
 import running from './assets/running.svg'
@@ -8,91 +7,31 @@ import swimming from './assets/swimming.svg'
 import question from './assets/question-mark.svg'
 import AnimatedBar from './AnimatedBar'
 import { useElementHeight } from './useElementHeight'
+import { useTrainingData } from './useTrainingData'
 import {
-  formatDuration,
-  summarizeWorkoutsCsv,
-  weekRange,
-  type Domain,
-  type TrainingTotals,
-  type WeekRange,
-} from './trainingTotals'
+  DOMAINS,
+  HOURS_AXIS_MAX,
+  MILES_AXIS_MAX,
+  STAT_ROWS,
+  formatTime,
+  formatTotal,
+} from './trainingDisplay'
+import { summarizeWorkoutsCsv, weekRange } from './trainingTotals'
 import './App.css'
-
-const DOMAINS: Domain[] = ['total', 'swim', 'bike', 'run']
-const HOURS_AXIS_MAX = 100
-const MILES_AXIS_MAX = 200
-const SAVED_DATA_POLL_MS = 15_000
-const STAT_ROWS: { label: string; domain: Domain }[] = [
-  { label: 'Swim', domain: 'swim' },
-  { label: 'Bike', domain: 'bike' },
-  { label: 'Run', domain: 'run' },
-  { label: 'Total', domain: 'total' },
-]
-
-function formatTime(hours: number | undefined) {
-  if (hours === undefined) return '—'
-  return formatDuration(hours)
-}
-
-function formatTotal(value: number | undefined, unit: string) {
-  if (value === undefined) return '—'
-  const name = value === 1 ? unit.replace(/s$/, '') : unit
-  return `${value.toLocaleString('en-US', { maximumFractionDigits: 1 })} ${name}`
-}
 
 function App() {
   const [hoursAxisRef, hoursAxisHeight] = useElementHeight<HTMLDivElement>()
   const [milesAxisRef, milesAxisHeight] = useElementHeight<HTMLDivElement>()
+  const { totals, weeklyTotals, week, uploadCount, loadError, showResult } = useTrainingData()
   const [file, setFile] = useState<File | null>(null)
-  const [totals, setTotals] = useState<TrainingTotals | null>(null)
-  const [weeklyTotals, setWeeklyTotals] = useState<TrainingTotals | null>(null)
-  const [week, setWeek] = useState<WeekRange>(() => weekRange(new Date()))
-  const [uploadCount, setUploadCount] = useState(0)
   const [uploadMessage, setUploadMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const message = uploadMessage ?? loadError
 
   const clearFile = () => {
     setFile(null)
     if (fileInputRef.current) fileInputRef.current.value = ''
   }
-
-  useEffect(() => {
-    let lastText: string | null = null
-    let lastWeekLabel = ''
-
-    const loadSaved = () => {
-      getSavedCsv()
-        .then((text) => {
-          if (!text) return
-          const currentWeek = weekRange(new Date())
-          const textChanged = text !== lastText
-          if (!textChanged && currentWeek.label === lastWeekLabel) return
-          const result = summarizeWorkoutsCsv(text, currentWeek)
-          if (result.imported === 0) return
-          lastText = text
-          lastWeekLabel = currentWeek.label
-          setTotals(result.totals)
-          setWeeklyTotals(result.weekly)
-          setWeek(currentWeek)
-          if (textChanged) setUploadCount((count) => count + 1)
-        })
-        .catch(() => {
-          if (lastText === null) setUploadMessage('Could not load the saved data.')
-        })
-    }
-
-    const refreshIfVisible = () => {
-      if (document.visibilityState === 'visible') loadSaved()
-    }
-
-    loadSaved()
-    const timer = window.setInterval(refreshIfVisible, SAVED_DATA_POLL_MS)
-    document.addEventListener('visibilitychange', refreshIfVisible)
-    return () => {
-      window.clearInterval(timer)
-      document.removeEventListener('visibilitychange', refreshIfVisible)
-    }
-  }, [])
 
   const handleUpload = async () => {
     if (!file) return
@@ -103,10 +42,7 @@ function App() {
         setUploadMessage('No valid workouts found in that file.')
         return
       }
-      setTotals(result.totals)
-      setWeeklyTotals(result.weekly)
-      setWeek(currentWeek)
-      setUploadCount((count) => count + 1)
+      showResult(result, currentWeek)
       setUploadMessage(
         result.failed > 0
           ? `${result.failed} row${result.failed === 1 ? '' : 's'} skipped`
@@ -121,7 +57,10 @@ function App() {
     <main className="dashboard">
       <header className="box title-box">
         <div className="title-text">
-          <h1>Ironman Training Analytics</h1>
+          <h1>
+            <span className="title-line">Ironman</span>{' '}
+            <span className="title-line">Training Analytics</span>
+          </h1>
           <div className="title-subrow">
           <svg
             className="title-pointer"
@@ -180,9 +119,9 @@ function App() {
           <img className="question" src={question} alt="question mark" />
           <p className="about-text">
             <span className="drop-cap">T</span>
-            <span className="about-body">he IRONMAN Triathalon is guaranteed to punish souls. Athletes brave enough to try will be awaited by a 140.6 mile race. 
+            <span className="about-body">he Ironman Triathlon is guaranteed to punish souls. Athletes brave enough to try will be awaited by a 140.6 mile race. 
               The race starts by hurling you into a 2.4 mile open water swim, followed by an excruciating 112 mile bike ride, with a full 26.2 mile marathon as the cherry on top.
-               For those who choose to enthrall themselves into an Ironman, some things are certain: pain will be the norm, limits will be broken, and dreams will be acheived. I will be completing my first Ironman in Jacksonville, Florida on May 16th, 2027.
+               For those who choose to enthrall themselves into an Ironman, some things are certain: pain will be the norm, limits will be broken, and dreams will be achieved. I will be completing my first Ironman in Jacksonville, Florida on May 16th, 2027.
                I developed this analytic dashboard to monitor my training. 
             </span>
           </p>
@@ -190,16 +129,16 @@ function App() {
       </section>
       <section className="box how-it-works-box">
         <div className="text">
-          <p className="how-explanation">HOW IT WORKS: At the end of every Sunday I have an agent that grabs my data from Strava
-            and opens up this dashboard. The agent then plugs in my workout data as a CSV file and my stats get updated. 
+          <p className="how-explanation">
+            <span className="how-label">How it works:</span> After finishing a workout, I send a text to my AI agent, which then calculates the stats and updates this dashboard. The whole process is autonomous. The totals you see here are current through today, and they will keep growing all the way to race day.
           </p>
         </div>
       </section>
       <section className="box upload-box">
         <div className="upload-row-1">
          <span className="upload-label">Upload your workout CSV</span>
-         {uploadMessage && (
-           <span className="upload-message" role="alert">{uploadMessage}</span>
+         {message && (
+           <span className="upload-message" role="alert">{message}</span>
          )}
           </div>
       

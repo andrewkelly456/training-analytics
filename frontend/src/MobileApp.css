@@ -1,0 +1,321 @@
+.m-page {
+  padding: 3vw 6vw; /* small on the top and bottom, medium on the left and right */
+  text-align: left;
+}
+
+/* Box 1: the title on the left, the logo on the right. */
+.m-title-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: 8vw;
+}
+
+.m-title {
+  margin: 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 7.5vw;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: center; /* centers "Ironman" over "Training Analytics" */
+}
+
+/* "Ironman" on the first line, "Training Analytics" on the second. */
+.m-title span {
+  display: block;
+}
+
+.m-logo {
+  height: 18vw;
+  width: auto;
+  flex-shrink: 0;
+  position: relative;
+  top: 0.7vw;
+}
+
+/* Disclaimer: red triangle pointer, then the text. */
+.m-disclaimer {
+  display: flex;
+  align-items: flex-start; /* the pointer lines up with the first line of text */
+  gap: 3vw;
+  margin-top: 5vw;
+}
+
+.m-pointer {
+  width: 5vw;
+  height: 5vw;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.m-disclaimer-text {
+  color: #b91c1c;
+  font-size: 3.8vw;
+  line-height: 1.3; /* a number, so the line height scales with the text */
+  position: relative;
+  top: -0.4vw; /* nudges the text up; the arrow stays where it is */
+}
+
+/* Athlete box and How it works box: same look as the desktop boxes (gradient border, rounded, shadow). */
+.m-athlete-box,
+.m-how-box,
+.m-chart-box,
+.m-stats-box {
+  margin-top: 5vw;
+  padding: 3vw;
+  border: 4px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* The "ATHLETE" graphic, centered at the top. */
+.m-athlete-title {
+  display: block;
+  width: 32vw;
+  height: auto;
+  margin: 0 auto 3vw;
+}
+
+/* Left half: the portrait. Right half: the three icons with their text. */
+.m-athlete-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 2vw;
+}
+
+.m-portrait {
+  justify-self: center;
+  width: 30vw;
+  height: 30vw;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background:
+    url('./assets/portrait.png') 45% 30% / cover padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 65%, #991b1b) border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.m-stats {
+  display: grid;
+  gap: 2.5vw;
+}
+
+.m-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+}
+
+.m-stat-icon {
+  width: 6vw;
+  height: 6vw;
+  flex-shrink: 0;
+}
+
+.m-stat-text {
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.6vw;
+  line-height: 1.1;
+}
+
+/* Question box: same border as the athlete box, with the pink background and the story text. */
+.m-question-box {
+  margin-top: 5vw;
+  padding: 4vw;
+  border: 4px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background:
+    url('./assets/background-right-svg.svg') center / cover no-repeat padding-box,
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* The question mark sits on the left and the text wraps around it. */
+.m-question-mark {
+  float: left;
+  width: 9vw;
+  margin: 0.5vw 2vw 0 0;
+}
+
+.m-question-text {
+  margin: 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.2vw;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.m-drop-cap {
+  font-size: 4.8vw;
+}
+
+.m-how-label {
+  color: #000000;
+  font-weight: 700;
+}
+
+.m-how-text {
+  margin: 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.4vw;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Charts box: both bar charts in one box, with a red line between them. */
+.m-chart-box,
+.m-stats-box {
+  padding: 0;
+  overflow: hidden;
+}
+
+.m-chart {
+  padding: 3vw 3vw 2vw;
+}
+
+.m-chart:first-child {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.m-chart-title {
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.6vw;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* The plot: a black line on the left, the numbers beside it, the bars inside. */
+.m-chart-plot {
+  display: flex;
+  margin: 2vw 4vw 0 10vw;
+  border-left: 2px solid #000000;
+}
+
+.m-chart-y {
+  display: grid;
+  grid-template-rows: repeat(4, 9vw); /* the plot is 36vw tall */
+  width: 4vw;
+  margin-left: -2vw; /* the little tick lines cross the black line */
+}
+
+.m-chart-tick {
+  display: grid;
+  grid-template-columns: 0 1fr;
+  border-top: 2px solid #000000;
+}
+
+.m-chart-tick-label {
+  justify-self: end;
+  margin-right: 1.5vw;
+  margin-top: -0.5em;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4vw;
+  line-height: 1;
+}
+
+.m-chart-columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-right: 2vw;
+}
+
+.m-chart-column {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* The names under the bars. The top line is the bottom of the plot. */
+.m-chart-x {
+  display: grid;
+  grid-template-columns: 0 repeat(4, minmax(0, 1fr));
+  margin: 0 6vw 0 10vw;
+  padding: 1vw 0 2vw;
+  border-top: 2px solid #000000;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.2vw;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.m-chart-zero {
+  justify-self: end;
+  margin-right: 3.5vw;
+  position: relative;
+  top: -3vw;
+  font-size: 4vw;
+  line-height: 1;
+}
+
+/* Stats box: Current Stats on top, Weekly Stats below. */
+.m-stats-section:first-child {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.m-stats-header {
+  padding: 2vw 0;
+  background: rgba(248, 113, 113, 0.5);
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.6vw;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.m-stats-subtitle {
+  padding: 1.5vw 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.4vw;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.m-stats-table {
+  border: 1px solid #000000;
+}
+
+.m-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr;
+}
+
+.m-stats-row:not(:last-child) {
+  border-bottom: 1px solid #000000;
+}
+
+.m-stats-cell {
+  padding: 1.6vw 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 4.4vw;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.m-stats-cell:not(:last-child) {
+  border-right: 1px solid #000000;
+}

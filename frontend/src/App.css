@@ -59,6 +59,11 @@
   min-height: 0;
 }
 
+.how-label {
+  color: #000000;
+  font-weight: 700;
+}
+
 .how-explanation {
   text-align: left;
   font-family: 'Times New Roman';
@@ -648,5 +653,34 @@
 @media (max-width: 1090px) {
   :root {
     --page-zoom: 0.8;
+  }
+}
+
+/* Phones: 500px wide and under. Clean slate: the page is blank here and
+   gets rebuilt one piece at a time. */
+@media (max-width: 500px) {
+  :root {
+    --page-zoom: 1; /* no shrinking on phones */
+  }
+
+  .hud {
+    display: none; /* no side rulers */
+  }
+
+  #root {
+    width: 100%;
+    border-inline: none;
+    box-shadow: none;
+  }
+
+  .dashboard {
+    display: block;
+    background: #fee2e2;
+    min-height: 100vh;
+  }
+
+  /* Everything inside is hidden until we add it back. */
+  .dashboard > * {
+    display: none;
   }
 }
