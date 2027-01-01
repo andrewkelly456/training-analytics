@@ -1,0 +1,405 @@
+/* The desktop page shrinks itself below 1250px and shows side rulers and a framed
+   column. None of that applies to this page, so switch it off whenever this page
+   is on screen. */
+:root:has(.p600-page) {
+  --page-zoom: 1;
+}
+
+:root:has(.p600-page) #root {
+  zoom: 1;
+  width: 100%;
+  border-inline: none;
+  box-shadow: none;
+}
+
+:root:has(.p600-page) .hud {
+  display: none;
+}
+
+/* The invisible container (the barrier). The page is as wide as the window up to
+   650px, then stops and stays centered, so extra width is just empty white space
+   on both sides. To move the barrier, change max-width (and the 50px in --grow).
+
+   From 600px to 650px the page grows, but only a fraction as fast as the window:
+     --grow = how many px wider than 600px this container is (0px at 600, 50px at 650).
+              It is measured on the container, not the window, so the scrollbar can't throw it off.
+     --damp = the fraction. 1 = grows as fast as vw would. 0.5 = half as fast.
+              0 = doesn't grow at all. Lower it to make less of the page grow. */
+.p600-frame {
+  --damp: 1; /* 1 = everything scales together, exactly like the phone page */
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+  container-type: inline-size; /* lets "cqw" below mean 1% of this container's width */
+}
+
+/* The page for 601px to 800px wide. Blank for now. */
+.p600-page {
+  --grow: clamp(0px, 100cqw - 600px, 50px);
+  min-height: 100svh;
+  background: #ffffff;
+  box-sizing: border-box;
+  padding: calc(30px + var(--grow) * 0.05 * var(--damp)) calc(36px + var(--grow) * 0.06 * var(--damp))
+    calc(18px + var(--grow) * 0.03 * var(--damp)); /* bigger on the top, small on the bottom, medium on the left and right */
+  text-align: left;
+}
+
+/* The title box: the title on the left, on one line, and the logo on the right. */
+.p600-title-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* the gap is whatever space is left between the two */
+  margin-right: 0; /* the gap setting: raise this to move the logo left and shrink the gap */
+}
+
+.p600-title {
+  margin: 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(39px + var(--grow) * 0.065 * var(--damp));
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-align: left;
+  position: relative;
+  top: calc(6px + var(--grow) * 0.01 * var(--damp)); /* moves the title down without moving anything else */
+}
+
+.p600-logo {
+  height: calc(76px + var(--grow) * 0.127 * var(--damp));
+  width: auto;
+  flex-shrink: 0;
+  /* Where you want it at 600px: the first number in top and left. The rest scales
+     those two numbers along with everything else as the page grows. */
+  position: relative;
+  top: calc(-5px - var(--grow) * 0.0083 * var(--damp));
+  left: calc(-15px - var(--grow) * 0.025 * var(--damp));
+}
+
+/* Disclaimer: red triangle pointer, then the text to the right, all on one line. */
+.p600-disclaimer {
+  display: flex;
+  align-items: flex-start; /* the pointer lines up with the text */
+  gap: calc(10px + var(--grow) * 0.0167 * var(--damp));
+  margin-top: calc(15px + var(--grow) * 0.025 * var(--damp)); /* raise to move the disclaimer down */
+}
+
+.p600-pointer {
+  width: calc(21px + var(--grow) * 0.035 * var(--damp));
+  height: calc(21px + var(--grow) * 0.035 * var(--damp));
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.p600-disclaimer-text {
+  color: #b91c1c;
+  font-size: calc(16px + var(--grow) * 0.0267 * var(--damp));
+  line-height: 1.3;
+  white-space: nowrap; /* always one line */
+  position: relative;
+  top: calc(-2px - var(--grow) * 0.0033 * var(--damp)); /* nudges the text up; the arrow stays */
+}
+
+/* Athlete half of the one big box (the big box is .p600-row below). */
+.p600-athlete-box {
+  padding: calc(10.8px + var(--grow) * 0.0180 * var(--damp));
+}
+
+/* The "ATHLETE" graphic, centered at the top. */
+.p600-athlete-title {
+  display: block;
+  width: calc(115.2px + var(--grow) * 0.1920 * var(--damp));
+  height: auto;
+  margin: 0 auto calc(10.8px + var(--grow) * 0.0180 * var(--damp));
+}
+
+/* Left half: the portrait. Right half: the three icons with their text. */
+.p600-athlete-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: calc(7.2px + var(--grow) * 0.0120 * var(--damp));
+}
+
+.p600-portrait {
+  justify-self: center;
+  width: calc(86.4px + var(--grow) * 0.1440 * var(--damp));
+  height: calc(86.4px + var(--grow) * 0.1440 * var(--damp));
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background:
+    url('./assets/portrait.png') 45% 30% / cover padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 65%, #991b1b) border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.p600-stats {
+  display: grid;
+  gap: calc(9px + var(--grow) * 0.0150 * var(--damp));
+}
+
+.p600-stat-row {
+  display: flex;
+  align-items: center;
+  gap: calc(7.2px + var(--grow) * 0.0120 * var(--damp));
+}
+
+.p600-stat-icon {
+  width: calc(21.6px + var(--grow) * 0.0360 * var(--damp));
+  height: calc(21.6px + var(--grow) * 0.0360 * var(--damp));
+  flex-shrink: 0;
+}
+
+.p600-stat-text {
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(16.6px + var(--grow) * 0.0276 * var(--damp));
+  line-height: 1.1;
+}
+
+/* The athlete box. The border, rounded corners and shadow are on this wrapper. */
+.p600-row {
+  display: grid;
+  width: fit-content; /* the box is only as wide as the athlete content inside it */
+  margin-top: calc(30px + var(--grow) * 0.0500 * var(--damp));
+  border: 4px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* Question box: its own box under the athlete box, across the whole width. */
+.p600-question-box {
+  margin-top: calc(20px + var(--grow) * 0.0333 * var(--damp)); /* the space between the athlete box and this box */
+  padding: calc(5px + var(--grow) * 0.0083 * var(--damp)) calc(12px + var(--grow) * 0.0200 * var(--damp)) calc(7px + var(--grow) * 0.0117 * var(--damp)); /* top, left and right, bottom */
+  border: 4px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background:
+    url('./assets/background-right-svg.svg') center / cover no-repeat padding-box,
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+/* The question mark sits on the left and the text wraps around it. */
+.p600-question-mark {
+  float: left;
+  width: calc(28px + var(--grow) * 0.0467 * var(--damp));
+  margin: calc(2px + var(--grow) * 0.0033 * var(--damp)) calc(8px + var(--grow) * 0.0133 * var(--damp)) 0 0;
+}
+
+.p600-question-text {
+  margin: 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(15px + var(--grow) * 0.0250 * var(--damp));
+  line-height: 1.3;
+  text-align: left;
+  position: relative;
+  top: calc(1px + var(--grow) * 0.0017 * var(--damp)); /* moves the text down; a negative number moves it up */
+}
+
+.p600-drop-cap {
+  font-size: calc(17px + var(--grow) * 0.0283 * var(--damp));
+}
+
+/* How it works box: under the question box, same look. */
+.p600-how-box {
+  margin-top: calc(20px + var(--grow) * 0.0333 * var(--damp));
+  padding: calc(8px + var(--grow) * 0.0133 * var(--damp)) calc(12px + var(--grow) * 0.0200 * var(--damp)) calc(9px + var(--grow) * 0.0150 * var(--damp));
+  border: 4px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.p600-how-label {
+  color: #000000;
+  font-weight: 700;
+}
+
+.p600-how-text {
+  margin: 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(15px + var(--grow) * 0.0250 * var(--damp));
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Stats box: Current Stats on top, Weekly Stats below. */
+.p600-stats-box {
+  margin-top: calc(20px + var(--grow) * 0.0333 * var(--damp));
+  border: 4px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.p600-stats-section:first-child {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.p600-stats-header {
+  padding: calc(6px + var(--grow) * 0.0100 * var(--damp)) 0;
+  background: rgba(248, 113, 113, 0.5);
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(16px + var(--grow) * 0.0267 * var(--damp));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.p600-stats-subtitle {
+  padding: calc(4px + var(--grow) * 0.0067 * var(--damp)) 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(15px + var(--grow) * 0.0250 * var(--damp));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.p600-stats-table {
+  border: 1px solid #000000;
+}
+
+.p600-stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1.5fr;
+}
+
+.p600-stats-row:not(:last-child) {
+  border-bottom: 1px solid #000000;
+}
+
+.p600-stats-cell {
+  padding: calc(4px + var(--grow) * 0.0067 * var(--damp)) 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(15px + var(--grow) * 0.0250 * var(--damp));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.p600-stats-cell:not(:last-child) {
+  border-right: 1px solid #000000;
+}
+
+/* Charts box: both bar charts in one box, with a red line between them. */
+.p600-chart-box {
+  margin-top: calc(20px + var(--grow) * 0.0333 * var(--damp));
+  border: 4px solid transparent;
+  border-radius: 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.p600-chart {
+  padding: calc(8px + var(--grow) * 0.0133 * var(--damp)) calc(12px + var(--grow) * 0.0200 * var(--damp)) calc(6px + var(--grow) * 0.0100 * var(--damp));
+}
+
+.p600-chart:first-child {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.p600-chart-title {
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(16px + var(--grow) * 0.0267 * var(--damp));
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* The plot: a black line on the left, the numbers beside it, the bars inside. */
+.p600-chart-plot {
+  display: flex;
+  margin: calc(6px + var(--grow) * 0.0100 * var(--damp)) calc(14px + var(--grow) * 0.0233 * var(--damp)) 0 calc(36px + var(--grow) * 0.0600 * var(--damp));
+  border-left: 2px solid #000000;
+}
+
+.p600-chart-y {
+  display: grid;
+  grid-template-rows: repeat(4, calc(30px + var(--grow) * 0.0500 * var(--damp))); /* the plot is four times this tall */
+  width: calc(14px + var(--grow) * 0.0233 * var(--damp));
+  margin-left: -7px; /* the little tick lines cross the black line */
+}
+
+.p600-chart-tick {
+  display: grid;
+  grid-template-columns: 0 1fr;
+  border-top: 2px solid #000000;
+}
+
+.p600-chart-tick-label {
+  justify-self: end;
+  margin-right: calc(5px + var(--grow) * 0.0083 * var(--damp));
+  margin-top: -0.5em;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(14px + var(--grow) * 0.0233 * var(--damp));
+  line-height: 1;
+}
+
+.p600-chart-columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-right: calc(7px + var(--grow) * 0.0117 * var(--damp));
+}
+
+.p600-chart-column {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* The names under the bars. The top line is the bottom of the plot. */
+.p600-chart-x {
+  display: grid;
+  grid-template-columns: 0 repeat(4, minmax(0, 1fr));
+  margin: 0 calc(22px + var(--grow) * 0.0367 * var(--damp)) 0 calc(36px + var(--grow) * 0.0600 * var(--damp));
+  padding: calc(4px + var(--grow) * 0.0067 * var(--damp)) 0 calc(6px + var(--grow) * 0.0100 * var(--damp));
+  border-top: 2px solid #000000;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: calc(15px + var(--grow) * 0.0250 * var(--damp));
+  line-height: 1.2;
+  text-align: center;
+}
+
+.p600-chart-zero {
+  justify-self: end;
+  margin-right: calc(12px + var(--grow) * 0.0200 * var(--damp));
+  position: relative;
+  top: -calc(11px + var(--grow) * 0.0183 * var(--damp));
+  font-size: calc(14px + var(--grow) * 0.0233 * var(--damp));
+  line-height: 1;
+}
