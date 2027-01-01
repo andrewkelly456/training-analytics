@@ -22,11 +22,11 @@ import './App.css'
 function App() {
   const [hoursAxisRef, hoursAxisHeight] = useElementHeight<HTMLDivElement>()
   const [milesAxisRef, milesAxisHeight] = useElementHeight<HTMLDivElement>()
-  const { totals, weeklyTotals, week, uploadCount, loadError, showResult } = useTrainingData()
+  const { totals, weeklyTotals, week, uploadCount, showResult } = useTrainingData()
   const [file, setFile] = useState<File | null>(null)
   const [uploadMessage, setUploadMessage] = useState<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const message = uploadMessage ?? loadError
+  const message = uploadMessage
 
   const clearFile = () => {
     setFile(null)

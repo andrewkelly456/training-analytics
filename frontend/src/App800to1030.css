@@ -1,0 +1,666 @@
+/* The 801px to 1030px page: a copy of the desktop page, with every class renamed
+   d8-... so changes here never touch the real desktop page (1031px and up).
+   The copy is made from the desktop CSS; edit freely. */
+
+/* The window around the page (#root) shrinks on screens under 1250px and 1090px.
+   That rule is shared with the desktop page, so the copy sets its own value here.
+   --page-zoom is how much the page shrinks (1 = not at all). */
+:root:has(.d8-dashboard) {
+  --page-zoom: 0.8;
+}
+
+/* Page layout: a 2-column grid matching the whiteboard sketch.
+ *
+ *   [ TITLE ................. ]
+ *   [ UPLOAD ......... ][ BAR ]
+ *   [ STATS .......... ]
+ */
+
+/* The invisible content wrapper. The design is as wide as the window up to 801px,
+   then stops growing and stays centered, so extra width is just empty space on
+   both sides. The page is shrunk by --page-zoom (above), so the wrapper is made
+   wider by the same amount to come out at 801px on screen. To move the barrier,
+   change the 801px. */
+.d8-frame {
+  width: 100%;
+  max-width: calc(801px / var(--page-zoom));
+  margin: 0 auto;
+}
+
+.d8-dashboard {
+  /* index.css changes the base text size, line spacing and the title's margins at
+     1024px and under. Without these lines the page would change at 1025px. They hold
+     it at the under-1024 values for the whole 801px to 1030px range. */
+  font-size: 16px;
+  line-height: 23.2px; /* 145% of 16px, as a fixed number (index.css gives 145% of 18px above 1024px) */
+  display: grid;
+  grid-template-columns: repeat(12, 1fr); /* left column is twice as wide as the right */
+  grid-template-rows: auto auto auto 300px auto;
+  gap: 24px; /* space between the boxes */
+  padding: 24px; /* space between the boxes and the page edge */
+  align-content: start;
+}/* Shared look for every box. */
+
+
+.d8-box {
+  /* Gradient border (light top-left, dark bottom-right) with a bevel feel */
+  border: 4px solid transparent;
+  border-radius: 12px;
+  padding: 16px;
+  min-height: 120px;
+  box-sizing: border-box;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 45%, #991b1b) border-box;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.d8-title-box {
+  grid-column: 1 / -1; /* spans every column */
+  border: none;
+  background: none;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.d8-about-box {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  grid-template-columns: 4fr 6fr;
+  padding: 0;
+  min-height: 160px;
+}
+
+.d8-how-it-works-box {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: 100%;
+  padding-top: 15px;
+  padding-bottom: 20px;
+  min-height: 0;
+}
+
+.d8-how-label {
+  color: #000000;
+  font-weight: 700;
+}
+
+.d8-how-explanation {
+  text-align: left;
+  font-family: 'Times New Roman';
+  color: #000000;
+  font-size: 20px;
+}
+
+.d8-about-left {
+  border-right: 4px solid;
+  border-image: linear-gradient(to bottom, #fca5a5, #f87171, #dc2626) 1;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+
+.d8-about-right {
+  background: url('/src/assets/background-right-svg.svg') center / cover no-repeat;
+  border-radius: 0 8px 8px 0;
+  display: block;
+}
+
+.d8-about-left-a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.d8-about-left-b {
+  display: grid;
+  grid-template-rows: 1fr 2fr;
+}
+
+.d8-about-athlete-image-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 110%;
+  position: relative;
+  top: 25px;
+  right: 20px;
+}
+
+.d8-question {
+  width: 34px;
+  margin-left: 15px;
+  margin-top: 10px;
+  margin-right: 10px;
+  float: left;
+}
+
+.d8-about-text {
+  margin-top: 6px;
+  text-align: left;
+  margin-left: 15px;
+  margin-right: 15px;
+  margin-bottom: 6px;
+}
+
+.d8-drop-cap {
+  font-size: 19.5px;
+  font-family: 'Times New Roman';
+  color: #000000;
+}
+
+.d8-about-body {
+  font-size: 17.5px;
+  font-family: 'Times New Roman';
+  color: #000000;
+}
+
+.d8-about-athlete {
+  max-width: 60%;
+  max-height: 300px;
+  position: relative;
+  top: -12px; /* negative = up */
+  left: 20px; /* positive = right */
+}
+
+.d8-about-athlete-image-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  top: -10px;
+}
+
+.d8-about-stats {
+  display: grid;
+  grid-template-columns: 1fr 5.3fr;
+  grid-template-rows: repeat(3, 1fr);
+  border: 0px solid #f87171;
+  width: 70%;
+  height: 112px;
+  position: relative;
+  top: -10px;
+  left: -10px;
+}
+
+.d8-about-stats-cell {
+  color: #000000;
+  font-family: 'Times New Roman';
+  font-size: 22px;
+}
+
+.d8-about-stats-icon {
+  width: 135%;
+  height: 135%;
+  position: relative;
+  top: -4px;
+  left: 10px;
+}
+
+.d8-stat-name {
+  position: relative;
+  top: 10px;
+  right: -24px;
+}
+
+.d8-stat-weight {
+  position: relative;
+  top: 11px;
+  right: 6px;
+}
+
+.d8-stat-swagger {
+  position: relative;
+  top: 9px;
+  right: -26px;
+}
+
+.d8-about-portrait {
+  position: relative;
+  left: 20px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  background: 
+    url('/src/assets/portrait.png') 45% 30% / cover padding-box,
+    linear-gradient(145deg, #fee2e2, #f87171 65%, #991b1b) border-box;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.d8-title-logo {
+  height: 140px;
+  width: auto;
+  margin-left: 12px;
+  position: relative;
+  top: -10px;
+}
+
+.d8-title-box h1 {
+  margin: 20px 0;
+  color: #000000;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 66px;
+  white-space: nowrap; /* the title always stays on one line */
+}
+
+.d8-title-subrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  top: 25px; /* moves the disclaimer down */
+}/* Red glossy triangle pointer: light top, dark bottom, dark-gray outline
+   (the same shading idea as the old rods). */
+
+
+.d8-title-pointer {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+.d8-title-subtext {
+  color: #b91c1c;
+  font-size: 21px;
+}
+
+.d8-upload-box {
+  grid-column: 1 / 6;
+  grid-row: 4;
+  min-height: 180px;
+  align-self: start;
+  text-align: left;
+  padding: 0;
+  display: grid;
+  grid-template-rows: 50px 75px 1fr;
+  gap: 0px;
+}
+
+.d8-upload-row-1 {
+  padding: 0 16px;
+}
+
+.d8-upload-row-3 {
+  background: #f87171; /* light red */
+  color: #ffffff;
+  border: none;
+  border-radius: 0 0 9px 9px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.d8-upload-row-3:hover {
+  background: #b91c1c; /* dark red */
+}
+
+.d8-upload-row-3:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.d8-upload-row-3:disabled:hover {
+  background: #f87171;
+}
+
+.d8-upload-message {
+  margin-left: 12px;
+  font-size: 14px;
+  color: #b91c1c;
+}
+
+.d8-upload-label {
+  font-size: 18px;
+  color: #000000;
+  font-family: Georgia, serif;
+  position: relative;
+  top: 15px;
+  left: 2px;
+}
+
+.d8-bar-box {
+  grid-column: 7 / 13;
+  margin-left: -80px;
+  grid-row: 4 / 6;
+  min-height: 0;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  display: grid;
+  padding: 0;
+}
+
+.d8-bar-row-1 {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.d8-hours-chart {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.d8-hours-title {
+  padding-top: 10px;
+  font-size: 20px;
+  color: #000000;
+  font-family: 'Times New Roman';
+}
+
+.d8-hours-x-label {
+  font-size: 20px;
+  font-family: 'Times New Roman';
+  color: #000000;
+}
+
+.d8-hours-x-axis {
+  display: grid;
+  grid-template-columns: 0 repeat(4, 1fr);
+  text-align: center;
+  border-top: 2px solid #000000;
+  padding: 2px 5px 10px 5px;
+  margin: 0 60px 0 60px;
+  position: relative;
+}
+
+.d8-hours-zero {
+  justify-self: end;
+  margin-right: 30px;
+  margin-top: -10px;
+  font-size: 18px;
+  font-family: 'Times New Roman';
+  color: #000000;
+}
+
+.d8-hours-plot {
+  flex: 1;
+  display: flex;
+  margin: 10px 40px 0 60px;
+  border-left: 2px solid #000000;
+}
+
+.d8-hours-y-axis {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  width: 18px;
+  margin-left: -10px;
+  margin-top: 30px;
+}
+
+.d8-hours-columns {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-right: 20px;
+}
+
+.d8-hours-column svg {
+  cursor: help;
+}
+
+.d8-hours-y-section {
+  border-top: 2px solid #000000;
+  display: grid;
+  grid-template-columns: 0 1fr;
+}
+
+.d8-hours-y-label {
+  justify-self: end;
+  margin-right: 12px;
+  margin-top: -0.7em;
+  font-size: 18px;
+  font-family: 'Times New Roman';
+  color: #000000;
+}
+
+.d8-hours-column {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-right: 10px;
+}
+
+.d8-stats-box {
+  grid-column: 1 / 6;
+  grid-row: 5;
+  min-height: 350px;
+  margin-top: -120px;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  padding: 0;
+}
+
+.d8-stats-row-1 {
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.d8-stats-row-1,
+.d8-stats-row-2 {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 3fr);
+}
+
+.d8-stats-row-1-a,
+.d8-stats-row-2-a {
+  background: rgba(248, 113, 113, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 20px;
+  color: #000000;
+  border-bottom: 4px solid;
+  border-image: linear-gradient(to right, #fca5a5, #f87171, #dc2626) 1;
+}
+
+.d8-stats-row-1-b,
+.d8-stats-weekly-bottom {
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  border: 1px solid #000000;
+}
+
+.d8-stats-row-2-b {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) minmax(0, 4fr);
+}
+
+.d8-stats-weekly-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 20px;
+  color: #000000;
+}
+
+.d8-stats-current-row:not(:last-child),
+.d8-stats-weekly-row:not(:last-child) {
+  border-bottom: 1px solid #000000;
+}
+
+.d8-stats-current-label,
+.d8-stats-current-half:first-child,
+.d8-stats-weekly-label,
+.d8-stats-weekly-half:first-child {
+  border-right: 1px solid #000000;
+}
+
+.d8-stats-current-label,
+.d8-stats-weekly-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 20px;
+  color: #000000;
+}
+
+.d8-stats-current-row,
+.d8-stats-weekly-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+}
+
+.d8-stats-current-value,
+.d8-stats-weekly-value {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.d8-stats-current-half,
+.d8-stats-weekly-half {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 20px;
+  color: #000000;
+}
+
+.d8-stats-row-1-a {
+  border-radius: 8px 8px 0 0;
+}
+
+.d8-file-upload {
+  display: block;
+  text-align: center;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  margin-top: 10px;
+  padding: 0 16px;
+}
+
+.d8-file-upload .d8-file-select {
+  display: block;
+  border: 2px solid #dce4ec;
+  color: #34495e;
+  cursor: pointer;
+  height: 40px;
+  line-height: 40px;
+  text-align: left;
+  background: #FFFFFF;
+  overflow: hidden;
+  position: relative;
+}
+
+.d8-file-upload .d8-file-select .d8-file-select-button {
+  background: #dce4ec;
+  padding: 0 10px;
+  display: inline-block;
+  height: 40px;
+  line-height: 40px;
+}
+
+.d8-file-upload .d8-file-select .d8-file-select-name {
+  line-height: 40px;
+  display: inline-block;
+  padding: 0 10px;
+}
+
+.d8-file-upload .d8-file-select:hover {
+  border-color: #34495e;
+  transition: all .2s ease-in-out;
+  -moz-transition: all .2s ease-in-out;
+  -webkit-transition: all .2s ease-in-out;
+  -o-transition: all .2s ease-in-out;
+}
+
+.d8-file-upload .d8-file-select:hover .d8-file-select-button {
+  background: #34495e;
+  color: #FFFFFF;
+  transition: all .2s ease-in-out;
+  -moz-transition: all .2s ease-in-out;
+  -webkit-transition: all .2s ease-in-out;
+  -o-transition: all .2s ease-in-out;
+}
+
+.d8-file-upload.d8-active .d8-file-select {
+  border-color: #f87171;
+  transition: all .2s ease-in-out;
+  -moz-transition: all .2s ease-in-out;
+  -webkit-transition: all .2s ease-in-out;
+  -o-transition: all .2s ease-in-out;
+}
+
+.d8-file-upload.d8-active .d8-file-select .d8-file-select-button {
+  background: #f87171;
+  color: #FFFFFF;
+  transition: all .2s ease-in-out;
+  -moz-transition: all .2s ease-in-out;
+  -webkit-transition: all .2s ease-in-out;
+  -o-transition: all .2s ease-in-out;
+}
+
+.d8-file-upload .d8-file-select input[type=file] {
+  z-index: 100;
+  cursor: pointer;
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  filter: alpha(opacity=0);
+}
+
+.d8-file-clear {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  padding: 0 14px;
+  z-index: 101; /* above the invisible file input (z-index 100) */
+  background: none;
+  border: none;
+  color: #34495e;
+  font-size: 22px;
+  line-height: 40px;
+  cursor: pointer;
+}
+
+.d8-file-clear:hover {
+  color: #b91c1c;
+}
+
+.d8-file-upload .d8-file-select.d8-file-select-disabled {
+  opacity: 0.65;
+}
+
+.d8-file-upload .d8-file-select.d8-file-select-disabled:hover {
+  cursor: default;
+  display: block;
+  border: 2px solid #dce4ec;
+  color: #34495e;
+  cursor: pointer;
+  height: 40px;
+  line-height: 40px;
+  margin-top: 5px;
+  text-align: left;
+  background: #FFFFFF;
+  overflow: hidden;
+  position: relative;
+}
+
+.d8-file-upload .d8-file-select.d8-file-select-disabled:hover .d8-file-select-button {
+  background: #dce4ec;
+  color: #666666;
+  padding: 0 10px;
+  display: inline-block;
+  height: 40px;
+  line-height: 40px;
+}
+
+.d8-file-upload .d8-file-select.d8-file-select-disabled:hover .d8-file-select-name {
+  line-height: 40px;
+  display: inline-block;
+  padding: 0 10px;
+}
+
